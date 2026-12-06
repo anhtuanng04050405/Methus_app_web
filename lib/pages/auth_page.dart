@@ -332,7 +332,7 @@ class _AuthPageState extends State<AuthPage> {
         final response = await auth.signUp(
           email: email,
           password: password,
-          emailRedirectTo: kIsWeb ? null : SupabaseConfig.oauthRedirectUrl,
+          emailRedirectTo: SupabaseConfig.authRedirectUrl,
           data: {
             'full_name': _fullNameCtrl.text.trim(),
             'role': _selectedRole,
@@ -381,7 +381,7 @@ class _AuthPageState extends State<AuthPage> {
     try {
       await Supabase.instance.client.auth.resetPasswordForEmail(
         _emailCtrl.text.trim(),
-        redirectTo: kIsWeb ? null : SupabaseConfig.oauthRedirectUrl,
+        redirectTo: SupabaseConfig.authRedirectUrl,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -926,7 +926,7 @@ class _AuthPageState extends State<AuthPage> {
           nativeGoogleAuthConfig: kIsWeb
               ? null
               : SupabaseConfig.nativeGoogleAuthConfig,
-          redirectUrl: kIsWeb ? null : SupabaseConfig.oauthRedirectUrl,
+          redirectUrl: SupabaseConfig.authRedirectUrl,
           oAuthButtonLabels: {
             OAuthProvider.google: _isSigningIn
                 ? 'Tiếp tục với Google'

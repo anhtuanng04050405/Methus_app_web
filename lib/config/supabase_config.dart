@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_auth_ui/supabase_auth_ui.dart';
 
 /// Supabase and Google OAuth configuration for demo_app.
@@ -35,6 +36,19 @@ class SupabaseConfig {
 
   /// Custom URL scheme used for mobile OAuth callbacks.
   static const String oauthRedirectUrl = 'io.supabase.demoapp://login-callback';
+
+  /// URL redirect dùng cho OAuth & xác thực email:
+  /// - Trên Web: trả về đúng origin hiện tại (vd: `https://methusapp.vercel.app`)
+  ///   để Supabase quay lại đúng trang app mobile giả lập thay vì rơi về Site URL.
+  /// - Trên Mobile native: dùng custom scheme [oauthRedirectUrl].
+  static String get authRedirectUrl {
+    if (!kIsWeb) return oauthRedirectUrl;
+    final uri = Uri.base;
+    if (uri.hasScheme && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      return uri.origin;
+    }
+    return oauthRedirectUrl;
+  }
 
   static NativeGoogleAuthConfig? get nativeGoogleAuthConfig {
     if (googleWebClientId.isEmpty && googleIosClientId.isEmpty) {
